@@ -154,6 +154,7 @@ php artisan key:generate
 ```bash
 cd frontend
 npm install
+cp .env.example .env   # if starting fresh
 ```
 
 ### 3. Admin Dashboard
@@ -161,6 +162,7 @@ npm install
 ```bash
 cd admin
 npm install
+cp .env.example .env   # if starting fresh
 ```
 
 Full step-by-step instructions (including troubleshooting) are in [`docs/installation-guide.md`](docs/installation-guide.md).
@@ -176,13 +178,15 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=ayurlife_db
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME=<your_db_username>
+DB_PASSWORD=<your_db_password>
 
 FRONTEND_URL=http://localhost:5173
 ADMIN_URL=http://localhost:5174
 SANCTUM_STATEFUL_DOMAINS=localhost:5173,localhost:5174,127.0.0.1:5173,127.0.0.1:5174
 ```
+
+> Never commit a real `.env` file. `backend/.env` is already covered by `.gitignore` — use `backend/.env.example` as the template and fill in your own local database credentials.
 
 Create the database and run migrations + seeders:
 
@@ -276,13 +280,9 @@ Production deployment guide (Nginx config, `.env` hardening, queue worker, post-
 
 ## Default Accounts
 
-Seeded for local development — **change these before deploying to production**:
+Running `php artisan db:seed` creates one demo account per role (Super Admin, Manager, Customer) so you can log in locally without registering manually. The exact seeded email/password pairs are defined in [`backend/database/seeders/AdminUserSeeder.php`](backend/database/seeders/AdminUserSeeder.php) — check that file for the current values rather than relying on documentation that can drift out of sync with the code.
 
-| Role | Email | Password |
-|---|---|---|
-| Super Admin | `admin@ayurlife.com` | `Admin@12345` |
-| Manager | `manager@ayurlife.com` | `Manager@12345` |
-| Customer | `customer@ayurlife.com` | `Customer@12345` |
+**These are local-development seed accounts only.** Rotate or remove them (`php artisan tinker` → update the `users` table, or edit the seeder before your first deploy) before this project ever touches a production environment or a publicly reachable database.
 
 ---
 
@@ -302,28 +302,60 @@ Seeded for local development — **change these before deploying to production**
 
 ## Project Screenshots
 
-> **Screenshots pending.** This repository does not currently include any images in `/screenshots` — see the note in [`screenshots/README.md`](screenshots/README.md) for why, and how to add them.
+Real captures from the running application (Chrome headless, 1440×900, seeded demo data) — not mockups or placeholders. Each embed uses a repo-root-relative path under `/screenshots`.
 
-| Page | Screenshot |
-|---|---|
-| Home Page | `screenshots/home-page.png` |
-| Shop Page | `screenshots/shop-page.png` |
-| Product Details Page | `screenshots/product-details-page.png` |
-| Cart Page | `screenshots/cart-page.png` |
-| Checkout Page | `screenshots/checkout-page.png` |
-| About Us Page | `screenshots/about-us-page.png` |
-| Blog Page | `screenshots/blog-page.png` |
-| Contact Page | `screenshots/contact-page.png` |
-| Customer Dashboard | `screenshots/customer-dashboard.png` |
-| Login Page | `screenshots/login-page.png` |
-| Registration Page | `screenshots/registration-page.png` |
-| Admin Dashboard | `screenshots/admin-dashboard.png` |
-| Product Management | `screenshots/admin-product-management.png` |
-| Category Management | `screenshots/admin-category-management.png` |
-| Order Management | `screenshots/admin-order-management.png` |
-| Analytics Dashboard | `screenshots/admin-analytics-dashboard.png` |
+### Storefront
 
-Once the PNG files above are added to `/screenshots`, each row's path becomes a live image simply by embedding it as `![Home Page](screenshots/home-page.png)` — the filenames above are the exact names this README expects, so dropping in files with those names is all that's needed.
+**Home Page**
+![Home Page](screenshots/home-page.png)
+
+**Shop Page**
+![Shop Page](screenshots/shop-page.png)
+
+**Product Details Page**
+![Product Details Page](screenshots/product-details-page.png)
+
+**Cart Page**
+![Cart Page](screenshots/cart-page.png)
+
+**Checkout Page**
+![Checkout Page](screenshots/checkout-page.png)
+
+**About Us Page**
+![About Us Page](screenshots/about-us-page.png)
+
+**Blog Page**
+![Blog Page](screenshots/blog-page.png)
+
+**Contact Page**
+![Contact Page](screenshots/contact-page.png)
+
+**Customer Dashboard**
+![Customer Dashboard](screenshots/customer-dashboard.png)
+
+**Login Page**
+![Login Page](screenshots/login-page.png)
+
+**Registration Page**
+![Registration Page](screenshots/registration-page.png)
+
+### Admin Dashboard
+
+**Admin Dashboard**
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+**Product Management**
+![Product Management](screenshots/admin-product-management.png)
+
+**Category Management**
+![Category Management](screenshots/admin-category-management.png)
+
+**Order Management**
+![Order Management](screenshots/admin-order-management.png)
+
+**Analytics Dashboard**
+*(revenue chart and sales analytics are built into the main Dashboard screen rather than a separate page — see the chart panel above)*
+![Analytics Dashboard](screenshots/admin-analytics-dashboard.png)
 
 ---
 

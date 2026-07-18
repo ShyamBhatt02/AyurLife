@@ -40,10 +40,6 @@ Roles and permissions are managed via `spatie/laravel-permission`, seeded by `da
 
 ## Default Seeded Accounts
 
-| Role | Email | Password |
-|---|---|---|
-| Super Admin | `admin@ayurlife.com` | `Admin@12345` |
-| Manager | `manager@ayurlife.com` | `Manager@12345` |
-| Customer | `customer@ayurlife.com` | `Customer@12345` |
+`php artisan db:seed` creates one demo account per role (Super Admin, Manager, Customer). The seeded email/password pairs are defined in [`backend/database/seeders/AdminUserSeeder.php`](../backend/database/seeders/AdminUserSeeder.php) — treat that file as the source of truth rather than this doc, since credentials aren't duplicated here to avoid publishing a working password in plaintext.
 
-**Change these credentials before deploying to production.**
+**These are local-development seed accounts only — rotate or remove them before this project ever touches a production environment.**

@@ -36,7 +36,7 @@ Validation errors (422) use Laravel's standard `errors` object keyed by field na
 ```bash
 curl -X POST http://localhost:8000/api/v1/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"customer@ayurlife.com","password":"Customer@12345"}'
+  -d '{"email":"<your_email>","password":"<your_password>"}'
 ```
 
 ```json
